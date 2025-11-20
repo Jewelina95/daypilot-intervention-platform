@@ -4,20 +4,37 @@
   "description": "Intelligent intervention and feedback platform for DayPilot",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
+    "build": "tsc",
+    "start": "npm run build && node dist/index.js",
+    "dev": "ts-node index.ts",
+    "start:delivery": "ts-node services/DeliveryService.ts",
+    "watch": "tsc -w",
     "test": "jest"
   },
   "dependencies": {
     "express": "^4.18.0",
     "socket.io": "^4.6.0",
-    "typescript": "^4.9.0",
     "pg": "^8.8.0",
     "redis": "^4.6.0",
-    "openai": "^4.0.0"
+    "openai": "^4.0.0",
+    "dotenv": "^16.0.3",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "uuid": "^9.0.0",
+    "amqplib": "^0.10.3",
+    "axios": "^1.6.0"
   },
   "devDependencies": {
+    "typescript": "^4.9.0",
+    "ts-node": "^10.9.1",
+    "@types/node": "^20.0.0",
+    "@types/express": "^4.17.17",
+    "@types/cors": "^2.8.13",
+    "@types/uuid": "^9.0.0",
+    "@types/amqplib": "^0.10.1",
     "nodemon": "^2.0.20",
-    "jest": "^29.0.0"
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0"
   }
 }
